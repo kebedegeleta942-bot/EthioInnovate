@@ -1,0 +1,98 @@
+/**
+ * Security Rules Specification Verification Suite (Dirty Dozen Adversarial Payloads)
+ * Intended for Firebase Emulator Suite verification (`@firebase/rules-unit-testing`).
+ */
+export const dirtyDozenPayloads = [
+  {
+    name: '1. Self-Verify Spoof',
+    path: '/users/user_a',
+    operation: 'create',
+    auth: { uid: 'user_a', email: 'a@example.et', email_verified: true },
+    payload: { verificationStatus: 'verified' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. PII Blanket Read',
+    path: '/users/user_a',
+    operation: 'get',
+    auth: { uid: 'user_b', email: 'b@example.et', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Shadow Ghost Field on Innovation',
+    path: '/innovations/inn_shadow',
+    operation: 'create',
+    auth: { uid: 'user_a', email: 'a@example.et', email_verified: true },
+    payload: { isFeaturedByAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Author Spoofing',
+    path: '/innovations/inn_spoof',
+    operation: 'create',
+    auth: { uid: 'user_a', email: 'a@example.et', email_verified: true },
+    payload: { authorId: 'user_b' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Draft Scraping',
+    path: '/innovations/inn_draft',
+    operation: 'get',
+    auth: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Challenge Self-Approval',
+    path: '/challenges/ch_1',
+    operation: 'update',
+    auth: { uid: 'user_a', email: 'a@example.et', email_verified: true },
+    payload: { approvalStatus: 'approved' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Orphan Evaluation',
+    path: '/evaluations/eval_orphan',
+    operation: 'create',
+    auth: { uid: 'eval_1', email: 'e@example.et', email_verified: true },
+    payload: { innovationId: 'non_existent_id' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Score Range Poisoning',
+    path: '/evaluations/eval_range',
+    operation: 'create',
+    auth: { uid: 'eval_1', email: 'e@example.et', email_verified: true },
+    payload: { originalityScore: 999 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Terminal State Mutation',
+    path: '/evaluations/eval_finalized',
+    operation: 'update',
+    auth: { uid: 'eval_1', email: 'e@example.et', email_verified: true },
+    payload: { feedback: 'Attempted overwrite after finalization' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Path ID Poisoning',
+    path: '/innovations/bad$id!chars',
+    operation: 'create',
+    auth: { uid: 'user_a', email: 'a@example.et', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Timestamp Forgery',
+    path: '/innovations/inn_time',
+    operation: 'create',
+    auth: { uid: 'user_a', email: 'a@example.et', email_verified: true },
+    payload: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Email Spoofing on Admin Check',
+    path: '/programs/prog_1',
+    operation: 'create',
+    auth: { uid: 'spoof', email: 'kebedegeleta942@gmail.com', email_verified: false },
+    expected: 'PERMISSION_DENIED',
+  },
+];

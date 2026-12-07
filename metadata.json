@@ -1,0 +1,8 @@
+{
+  "name": "EthioInnovate",
+  "description": "Ethiopia's National Innovation & Technology Challenge Platform — Discover, Submit, Evaluate, Compete, Develop, and Implement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
